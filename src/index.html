@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ritual Sovereign Agent — No API Key</title>
+    <meta name="description" content="A Vercel-ready sovereign agent demo inspired by Ritual dApp Skills. Runs locally in the browser with no LLM API calls." />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Ritual dApp Skills inspired template</p>
+        <h1>Sovereign Agent without API calls</h1>
+        <p class="lede">Deploy this static app on Vercel. The agent runs fully in your browser using deterministic local reasoning, so it does not need OpenAI, OpenRouter, Anthropic, Gemini, or server API keys.</p>
+        <div class="actions">
+          <a class="button primary" href="#agent">Run local agent</a>
+          <a class="button" href="#wallet">Connect MetaMask</a>
+          <a class="button" href="#deploy">Deploy notes</a>
+        </div>
+      </section>
+
+      <section class="panel wallet-panel" id="wallet">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow compact">Injected wallet</p>
+            <h2>MetaMask connection</h2>
+            <p class="note">Connect through the browser-injected EIP-1193 provider. This does not require an API key and keeps signing inside MetaMask.</p>
+          </div>
+          <button id="connectWallet" class="button primary">Connect MetaMask</button>
+        </div>
+        <div class="wallet-grid">
+          <div><span class="label">Status</span><strong id="walletStatus">Not connected</strong></div>
+          <div><span class="label">Account</span><strong id="walletAccount">—</strong></div>
+          <div><span class="label">Chain ID</span><strong id="walletChain">—</strong></div>
+        </div>
+      </section>
+
+      <section class="grid" id="agent">
+        <article class="panel">
+          <h2>Agent configuration</h2>
+          <label>Agent prompt
+            <textarea id="prompt" rows="5">You are a sovereign Ritual agent. Produce a concise market research brief with risks, opportunities, and next actions.</textarea>
+          </label>
+          <label>Task
+            <input id="task" value="Analyze on-chain AI opportunities for a new dApp" />
+          </label>
+          <label>Salt / agent id
+            <input id="salt" value="ritual-local-agent-001" />
+          </label>
+          <button id="run" class="button primary full">Execute locally</button>
+        </article>
+
+        <article class="panel output-panel">
+          <div class="panel-heading">
+            <h2>Local execution</h2>
+            <span id="status" class="status">idle</span>
+          </div>
+          <pre id="output">No run yet. Click “Execute locally”.</pre>
+        </article>
+      </section>
+
+      <section class="panel" id="deploy">
+        <h2>Vercel deployment</h2>
+        <ol>
+          <li>Push this repository to GitHub.</li>
+          <li>Import the repository in Vercel.</li>
+          <li>Use <code>npm run build</code> as the build command and <code>public</code> as the output directory.</li>
+          <li>No environment variables are required for the local/no-API mode.</li>
+          <li>Install MetaMask in your browser to use the injected wallet connection.</li>
+        </ol>
+        <p class="note">To connect a real Ritual Chain deployment later, add wallet, contract, and storage integrations in a serverless function or dedicated backend. Keep private keys off the browser.</p>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
